@@ -1,0 +1,33 @@
+[ {
+  "type" : "ADULT",
+  "name" : "Иван",
+  "history" : [ {
+    "date" : "2026-12-06",
+    "weightKg" : 82.0,
+    "heightCm" : 178.0,
+    "bmi" : 25.88057063502083,
+    "category" : "OVERWEIGHT"
+  }, {
+    "date" : "2026-12-20",
+    "weightKg" : 76.5,
+    "heightCm" : 178.0,
+    "bmi" : 24.144678702184066,
+    "category" : "NORMAL"
+  } ]
+}, {
+  "type" : "ATHLETE",
+  "name" : "Алексей",
+  "history" : [ {
+    "date" : "2026-12-06",
+    "weightKg" : 88.0,
+    "heightCm" : 182.0,
+    "bmi" : 26.56683975365294,
+    "category" : "NORMAL"
+  }, {
+    "date" : "2026-12-20",
+    "weightKg" : 85.0,
+    "heightCm" : 182.0,
+    "bmi" : 25.661152034778407,
+    "category" : "NORMAL"
+  } ]
+} ]
