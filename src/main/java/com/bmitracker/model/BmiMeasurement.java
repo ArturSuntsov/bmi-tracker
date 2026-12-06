@@ -12,6 +12,11 @@ public record BmiMeasurement(
         BmiCategory category
 ) implements Comparable<BmiMeasurement> {
 
+    public static final double MIN_HEIGHT_CM = 50.0;
+    public static final double MAX_HEIGHT_CM = 272.0;
+    public static final double MIN_WEIGHT_KG = 10.0;
+    public static final double MAX_WEIGHT_KG = 500.0;
+
     public BmiMeasurement {
         if (weightKg <= 0 || heightCm <= 0) {
             throw new IllegalArgumentException("Вес и рост должны быть строго больше нуля.");
@@ -19,14 +24,16 @@ public record BmiMeasurement(
         if (date == null || category == null) {
             throw new IllegalArgumentException("Дата и категория не могут быть null.");
         }
-        if (heightCm < 50.0 || heightCm > 272.0) {
+        if (heightCm < MIN_HEIGHT_CM || heightCm > MAX_HEIGHT_CM) {
             throw new UnrealisticMetricsException(
-                    String.format("Нереалистичный рост: %.1f см (допустимо от 50 до 272 см).", heightCm)
+                    String.format("Нереалистичный рост: %.1f см (допустимо от %.0f до %.0f см).",
+                            heightCm, MIN_HEIGHT_CM, MAX_HEIGHT_CM)
             );
         }
-        if (weightKg < 10.0 || weightKg > 500.0) {
+        if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
             throw new UnrealisticMetricsException(
-                    String.format("Нереалистичный вес: %.1f кг (допустимо от 10 до 500 кг).", weightKg)
+                    String.format("Нереалистичный вес: %.1f кг (допустимо от %.0f до %.0f кг).",
+                            weightKg, MIN_WEIGHT_KG, MAX_WEIGHT_KG)
             );
         }
     }
